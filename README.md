@@ -21,6 +21,9 @@ The binaries require **CheerpJ 5.1**. A different CheerpJ version may need diffe
 | `x11/libX11.so` | [libX11](https://gitlab.freedesktop.org/xorg/lib/libx11) 1.8.10, with libxcb 1.17.0 and libXau 1.0.12 | MIT | `libX11.so.6` |
 | `lwjgl-3.1.6/*.so` | [LWJGL](https://github.com/LWJGL/lwjgl3) 3.1.6 | BSD-3-Clause | `liblwjgl32.so`, `liblwjgl_<module>32.so` (JNI) |
 | `lwjgl-3.2.2/*.so` | [LWJGL](https://github.com/LWJGL/lwjgl3) 3.2.2 | BSD-3-Clause | `liblwjgl32.so`, `liblwjgl_<module>32.so` (JNI) |
+| `freetype/libfreetype.so` | [FreeType](https://freetype.org) 2.14.1 | FTL or GPL-2.0-or-later | `libfreetype.so` |
+| `lwjgl-3.3.2/*.so` | [LWJGL](https://github.com/LWJGL/lwjgl3) 3.3.2, with libffi 3.5.2 | BSD-3-Clause, libffi: MIT | `liblwjgl.so`, `liblwjgl_<module>.so` (JNI) |
+| `lwjgl-3.4.1/*.so` | [LWJGL](https://github.com/LWJGL/lwjgl3) 3.4.1, with libffi 3.5.2 | BSD-3-Clause, libffi: MIT | `liblwjgl.so`, `liblwjgl_<module>.so` (JNI) |
 
 Each LWJGL 3 directory has the JNI libraries of the core (`liblwjgl`) and of the `opengl`, `stb`
 and `tinyfd` modules. Use them with the official LWJGL jars of the same version, and map the JNI
@@ -98,3 +101,27 @@ await cheerpjCreateDisplay(-1, -1, document.getElementById('display'));
 ```
 
 For LWJGL 3.1.6, use the files of `lwjgl-3.1.6/`.
+
+## Example: LWJGL 3.3 and 3.4
+
+```js
+const libs = '/app/wasm-libs/';
+await cheerpjInit({
+	version: 21,
+	libraries: {
+		'liblwjgl.so': libs + 'lwjgl-3.4.1/liblwjgl.so',
+		'liblwjgl_opengl.so': libs + 'lwjgl-3.4.1/liblwjgl_opengl.so',
+		'liblwjgl_stb.so': libs + 'lwjgl-3.4.1/liblwjgl_stb.so',
+		'libglfw.so': libs + 'glfw/libglfw.so',
+		'libopenal.so': libs + 'openal/libopenal.so',
+		'libfreetype.so': libs + 'freetype/libfreetype.so',
+		'libX11.so.6': libs + 'x11/libX11.so',
+		'libGL.so.1': libs + 'gl3/libgl3.so'
+	},
+	enableX11: true
+});
+await cheerpjCreateDisplay(-1, -1, document.getElementById('display'));
+```
+
+For LWJGL 3.3.2, use the files of `lwjgl-3.3.2/`. LWJGL opens `libfreetype.so` by its bare name,
+only if the application uses the FreeType bindings.
