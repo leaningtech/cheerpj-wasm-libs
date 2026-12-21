@@ -137,3 +137,10 @@ rlawt connects OpenGL to AWT windows. It loads the AWT native interface with
 
 `librlawt.so` includes cheerpj-gl3. Also map `libGL.so.1` to `gl3/libgl3.so` for the OpenGL
 functions that the application loads through GLX.
+
+## Applications
+
+These libraries can be useful to run certain versions of Minecraft and of the RuneLite client for
+Old School RuneScape. Tested versions: Minecraft 1.2.5 (LWJGL 2 and gl4es), 1.20.1 (LWJGL 3.2.2),
+1.21.11 (LWJGL 3.3.2) and 26.2 (LWJGL 3.4.1), the last three with cheerpj-gl3, and RuneLite
+1.13.8 (LWJGL 3.3.2 and rlawt).
