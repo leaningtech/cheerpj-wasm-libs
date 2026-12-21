@@ -16,6 +16,9 @@ The binaries require **CheerpJ 5.1**. A different CheerpJ version may need diffe
 | `lwjgl2/liblwjgl.so` | [LWJGL](https://github.com/LWJGL/lwjgl) 2.9.3 | BSD-3-Clause | `liblwjgl.so` (JNI) |
 | `gl4es/libgl4es.so` | [gl4es](https://github.com/ptitSeb/gl4es) 1.1.6 | MIT | `libGL.so.1`: OpenGL 1.x/2.x and GLX |
 | `gl3/libgl3.so` | cheerpj-gl3, by Leaning Technologies | See [cheerpj-gl3](#cheerpj-gl3) | `libGL.so.1`: OpenGL 3.3 core profile and GLX |
+| `glfw/libglfw.so` | [GLFW](https://github.com/LWJGL-CI/glfw), LWJGL's fork, tag `LWJGL-3.4.3` | Zlib | `libglfw.so`, `libglfw32.so` |
+| `openal/libopenal.so` | [OpenAL Soft](https://github.com/kcat/openal-soft) 1.24.3 | LGPL-2.1-or-later | `libopenal.so`, `libopenal32.so` |
+| `x11/libX11.so` | [libX11](https://gitlab.freedesktop.org/xorg/lib/libx11) 1.8.10, with libxcb 1.17.0 and libXau 1.0.12 | MIT | `libX11.so.6` |
 
 ## How CheerpJ finds the libraries
 
@@ -26,6 +29,8 @@ that the Java or native code asks for:
 - `System.loadLibrary("<name>")` loads the entry `lib<name>.so`. CheerpJ looks it up before it
   searches `java.library.path`, so the library needs no file on the library path.
 - `dlopen("<name>")` loads the entry `<name>`, for example `libGL.so.1`.
+- Some loaders pass a bare `System.mapLibraryName` result to `dlopen` when they find no file with
+  that name. LWJGL 3 opens GLFW and OpenAL Soft this way, as `libglfw.so` and `libopenal.so`.
 
 The X11 emulation of CheerpJ (`enableX11: true`) is required, with a display created by
 [`cheerpjCreateDisplay`](https://cheerpj.com/docs/reference/cheerpjCreateDisplay). OpenGL runs on
