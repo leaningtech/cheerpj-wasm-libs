@@ -24,6 +24,7 @@ The binaries require **CheerpJ 5.1**. A different CheerpJ version may need diffe
 | `freetype/libfreetype.so` | [FreeType](https://freetype.org) 2.14.1 | FTL or GPL-2.0-or-later | `libfreetype.so` |
 | `lwjgl-3.3.2/*.so` | [LWJGL](https://github.com/LWJGL/lwjgl3) 3.3.2, with libffi 3.5.2 | BSD-3-Clause, libffi: MIT | `liblwjgl.so`, `liblwjgl_<module>.so` (JNI) |
 | `lwjgl-3.4.1/*.so` | [LWJGL](https://github.com/LWJGL/lwjgl3) 3.4.1, with libffi 3.5.2 | BSD-3-Clause, libffi: MIT | `liblwjgl.so`, `liblwjgl_<module>.so` (JNI) |
+| `rlawt/librlawt.so` | [rlawt](https://github.com/runelite/rlawt), commit `ecb6599`, with cheerpj-gl3 | BSD-2-Clause | a path that the application loads |
 
 Each LWJGL 3 directory has the JNI libraries of the core (`liblwjgl`) and of the `opengl`, `stb`
 and `tinyfd` modules. Use them with the official LWJGL jars of the same version, and map the JNI
@@ -125,3 +126,14 @@ await cheerpjCreateDisplay(-1, -1, document.getElementById('display'));
 
 For LWJGL 3.3.2, use the files of `lwjgl-3.3.2/`. LWJGL opens `libfreetype.so` by its bare name,
 only if the application uses the FreeType bindings.
+
+## rlawt
+
+rlawt connects OpenGL to AWT windows. It loads the AWT native interface with
+`System.loadLibrary("jawt")`, which CheerpJ provides. The application loads `librlawt.so` with
+`System.load`, from a path that it chooses: the loader of rlawt reads it from the
+`runelite.rlawtpath` system property. Set the property with the `javaProperties` option of
+`cheerpjInit`, to the CheerpJ path of `rlawt/librlawt.so`.
+
+`librlawt.so` includes cheerpj-gl3. Also map `libGL.so.1` to `gl3/libgl3.so` for the OpenGL
+functions that the application loads through GLX.
