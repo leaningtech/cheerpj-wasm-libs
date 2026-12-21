@@ -4,7 +4,8 @@ Prebuilt native libraries for [CheerpJ](https://cheerpj.com), compiled to WebAss
 applications that need them run unmodified: CheerpJ loads each library as the native part of a
 Java library (JNI), or as a system library that other native code opens with `dlopen`.
 
-The libraries are open source, built from the unmodified upstream sources of each release.
+The libraries are open source, built from the unmodified upstream sources of each release. The
+exception is cheerpj-gl3, a library by Leaning Technologies.
 
 The binaries require **CheerpJ 5.1**. A different CheerpJ version may need different binaries.
 
@@ -14,6 +15,7 @@ The binaries require **CheerpJ 5.1**. A different CheerpJ version may need diffe
 | --- | --- | --- | --- |
 | `lwjgl2/liblwjgl.so` | [LWJGL](https://github.com/LWJGL/lwjgl) 2.9.3 | BSD-3-Clause | `liblwjgl.so` (JNI) |
 | `gl4es/libgl4es.so` | [gl4es](https://github.com/ptitSeb/gl4es) 1.1.6 | MIT | `libGL.so.1`: OpenGL 1.x/2.x and GLX |
+| `gl3/libgl3.so` | cheerpj-gl3, by Leaning Technologies | See [cheerpj-gl3](#cheerpj-gl3) | `libGL.so.1`: OpenGL 3.3 core profile and GLX |
 
 ## How CheerpJ finds the libraries
 
@@ -31,8 +33,13 @@ the OpenGL ES 2/3 implementation of CheerpJ, on top of WebGL.
 
 ## OpenGL
 
-`gl4es/libgl4es.so` implements OpenGL 1.x and 2.x, fixed-function pipeline included, and GLX. Map
-`libGL.so.1` to it. OpenGL 3 and higher core profiles are not supported.
+Two libraries implement `libGL.so.1`. Map it to the one that matches the OpenGL version the
+application asks for:
+
+- `gl4es/libgl4es.so`: OpenGL 1.x and 2.x, fixed-function pipeline included, and GLX. For
+  applications that use the compatibility profile.
+- `gl3/libgl3.so`: OpenGL 3.3 core profile and GLX, for applications that ask for a 3.2 or
+  3.3 core profile context.
 
 ## Example: LWJGL 2
 
