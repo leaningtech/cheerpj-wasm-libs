@@ -64,6 +64,7 @@ application asks for:
 ```js
 await cheerpjInit({
 	version: 8,
+	wasmGC: true,
 	libraries: {
 		'liblwjgl.so': '/app/wasm-libs/lwjgl2/liblwjgl.so',
 		'libGL.so.1': '/app/wasm-libs/gl4es/libgl4es.so'
@@ -87,6 +88,7 @@ LWJGL 3 opens GLFW, which opens `libX11.so.6`. LWJGL 3.1 and 3.2 add `32` to eve
 const libs = '/app/wasm-libs/';
 await cheerpjInit({
 	version: 8,
+	wasmGC: true,
 	libraries: {
 		'liblwjgl32.so': libs + 'lwjgl-3.2.2/liblwjgl32.so',
 		'liblwjgl_opengl32.so': libs + 'lwjgl-3.2.2/liblwjgl_opengl32.so',
@@ -109,6 +111,7 @@ For LWJGL 3.1.6, use the files of `lwjgl-3.1.6/`.
 const libs = '/app/wasm-libs/';
 await cheerpjInit({
 	version: 21,
+	wasmGC: true,
 	libraries: {
 		'liblwjgl.so': libs + 'lwjgl-3.4.1/liblwjgl.so',
 		'liblwjgl_opengl.so': libs + 'lwjgl-3.4.1/liblwjgl_opengl.so',
