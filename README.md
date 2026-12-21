@@ -19,6 +19,13 @@ The binaries require **CheerpJ 5.1**. A different CheerpJ version may need diffe
 | `glfw/libglfw.so` | [GLFW](https://github.com/LWJGL-CI/glfw), LWJGL's fork, tag `LWJGL-3.4.3` | Zlib | `libglfw.so`, `libglfw32.so` |
 | `openal/libopenal.so` | [OpenAL Soft](https://github.com/kcat/openal-soft) 1.24.3 | LGPL-2.1-or-later | `libopenal.so`, `libopenal32.so` |
 | `x11/libX11.so` | [libX11](https://gitlab.freedesktop.org/xorg/lib/libx11) 1.8.10, with libxcb 1.17.0 and libXau 1.0.12 | MIT | `libX11.so.6` |
+| `lwjgl-3.1.6/*.so` | [LWJGL](https://github.com/LWJGL/lwjgl3) 3.1.6 | BSD-3-Clause | `liblwjgl32.so`, `liblwjgl_<module>32.so` (JNI) |
+| `lwjgl-3.2.2/*.so` | [LWJGL](https://github.com/LWJGL/lwjgl3) 3.2.2 | BSD-3-Clause | `liblwjgl32.so`, `liblwjgl_<module>32.so` (JNI) |
+
+Each LWJGL 3 directory has the JNI libraries of the core (`liblwjgl`) and of the `opengl`, `stb`
+and `tinyfd` modules. Use them with the official LWJGL jars of the same version, and map the JNI
+libraries of the modules that the application uses. The `natives-linux` jars of LWJGL are not
+needed: their libraries are for x86 Linux.
 
 ## How CheerpJ finds the libraries
 
@@ -31,6 +38,8 @@ that the Java or native code asks for:
 - `dlopen("<name>")` loads the entry `<name>`, for example `libGL.so.1`.
 - Some loaders pass a bare `System.mapLibraryName` result to `dlopen` when they find no file with
   that name. LWJGL 3 opens GLFW and OpenAL Soft this way, as `libglfw.so` and `libopenal.so`.
+- On 32-bit platforms, LWJGL 3.1 and 3.2 add `32` to the names of their libraries:
+  `liblwjgl32.so`, `libglfw32.so`, and so on. WebAssembly is 32-bit.
 
 The X11 emulation of CheerpJ (`enableX11: true`) is required, with a display created by
 [`cheerpjCreateDisplay`](https://cheerpj.com/docs/reference/cheerpjCreateDisplay). OpenGL runs on
@@ -65,3 +74,27 @@ await cheerpjRunMain(
 ```
 
 The jars are the official LWJGL 2.9.3 jars.
+
+## Example: LWJGL 3.1 and 3.2
+
+LWJGL 3 opens GLFW, which opens `libX11.so.6`. LWJGL 3.1 and 3.2 add `32` to every name:
+
+```js
+const libs = '/app/wasm-libs/';
+await cheerpjInit({
+	version: 8,
+	libraries: {
+		'liblwjgl32.so': libs + 'lwjgl-3.2.2/liblwjgl32.so',
+		'liblwjgl_opengl32.so': libs + 'lwjgl-3.2.2/liblwjgl_opengl32.so',
+		'liblwjgl_stb32.so': libs + 'lwjgl-3.2.2/liblwjgl_stb32.so',
+		'libglfw32.so': libs + 'glfw/libglfw.so',
+		'libopenal32.so': libs + 'openal/libopenal.so',
+		'libX11.so.6': libs + 'x11/libX11.so',
+		'libGL.so.1': libs + 'gl3/libgl3.so'
+	},
+	enableX11: true
+});
+await cheerpjCreateDisplay(-1, -1, document.getElementById('display'));
+```
+
+For LWJGL 3.1.6, use the files of `lwjgl-3.1.6/`.
